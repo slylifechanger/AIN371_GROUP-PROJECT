@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CodeBuddy – AI Python Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Quick CSS for thinking animation */
+    .thinking::after {
+      content: "...";
+      animation: dots 1s steps(3, end) infinite;
+    }
+    @keyframes dots {
+      0% { content: ""; }
+      33% { content: "."; }
+      66% { content: ".."; }
+      100% { content: "..."; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-overlay">
+    <div class="container">
+      <header>
+        <img src="https://img.icons8.com/fluency/96/robot.png" alt="CodeBuddy" class="logo" />
+        <h1>CodeBuddy</h1>
+        <p>Your AI-Powered Python Teaching Assistant</p>
+      </header>
+
+      <div id="chat" class="chat-box"></div>
+
+      <div class="input-container">
+        <input type="text" id="questionInput" placeholder="Ask a Python question..." />
+        <button onclick="askCodeBuddy()">Ask</button>
+        <button id="clearChat" style="background-color: #e74c3c;">Clear</button>
+      </div>
+
+      <footer>
+        💻AI Tool by Oneilwe Motsatsi, Phila Hanong, Muhle Ntuli And Moses Chigwende | Powered by Google Gemini API
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
