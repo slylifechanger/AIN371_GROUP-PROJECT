@@ -5,19 +5,6 @@
   <title>CodeBuddy – AI Python Assistant</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* Quick CSS for thinking animation */
-    .thinking::after {
-      content: "...";
-      animation: dots 1s steps(3, end) infinite;
-    }
-    @keyframes dots {
-      0% { content: ""; }
-      33% { content: "."; }
-      66% { content: ".."; }
-      100% { content: "..."; }
-    }
-  </style>
 </head>
 <body>
   <div class="background-overlay">
@@ -26,18 +13,50 @@
         <img src="https://img.icons8.com/fluency/96/robot.png" alt="CodeBuddy" class="logo" />
         <h1>CodeBuddy</h1>
         <p>Your AI-Powered Python Teaching Assistant</p>
+        <div class="header-actions">
+          <button id="statsBtn" class="stats-btn" title="Session Stats">
+            📊 Stats
+          </button>
+          <button id="clearChat" class="clear-btn" title="Clear Chat">
+            🗑️ Clear
+          </button>
+        </div>
       </header>
 
       <div id="chat" class="chat-box"></div>
 
+      <!-- Quick Action Buttons -->
+      <div class="quick-actions">
+        <p class="quick-label">Quick Start:</p>
+        <div class="action-buttons">
+          <button onclick="askQuickQuestion('What is a variable?')" class="quick-btn">
+            📦 Variables
+          </button>
+          <button onclick="askQuickQuestion('Explain Python loops')" class="quick-btn">
+            🔄 Loops  
+          </button>
+          <button onclick="askQuickQuestion('How do I create a function?')" class="quick-btn">
+            ⚡ Functions
+          </button>
+          <button onclick="askQuickQuestion('What are Python data types?')" class="quick-btn">
+            📊 Data Types
+          </button>
+        </div>
+      </div>
+
       <div class="input-container">
-        <input type="text" id="questionInput" placeholder="Ask a Python question..." />
-        <button onclick="askCodeBuddy()">Ask</button>
-        <button id="clearChat" style="background-color: #e74c3c;">Clear</button>
+        <textarea 
+          id="questionInput" 
+          placeholder="Ask a Python question... (Press Enter to send)"
+          rows="1"
+        ></textarea>
+        <button onclick="askCodeBuddy()" class="ask-btn">Ask</button>
       </div>
 
       <footer>
-        💻AI Tool by Oneilwe Motsatsi, Phila Hanong, Muhle Ntuli And Moses Chigwende | Powered by Google Gemini API
+        💻 <strong>AIN371 Group Project</strong> | AI Tool by Oneilwe Motsatsi, Phila Hanong, Muhle Ntuli And Moses Chigwende | Powered by Google Gemini API
+        <br>
+        <small>🎓 Belgium Campus ITversity | CodeBuddy v1.0 | Specialized in Python Programming Support</small>
       </footer>
     </div>
   </div>
