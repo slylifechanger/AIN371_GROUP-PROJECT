@@ -8,7 +8,7 @@ let chatContainer, questionInput, voiceBtn, askBtn, suggestionsContainer;
 let newChatBtn, clearHistoryBtn, statsBtn, themeToggle;
 
 // Configuration from config.js
-let API_KEY = "YOUR_GEMINI_API_KEY_HERE";
+let API_KEY = "AIzaSyAtmV_utbDIvFIk9bNjEOzCiSuky_rzel0";
 let APP_CONFIG = {};
 
 // Chat state management
