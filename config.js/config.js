@@ -3,7 +3,7 @@ const CONFIG = {
   GEMINI_API_KEY: "AIzaSyC0FOtRsv8xkw4bUYILW83GLtS2WvM9m3c",
   
   // Application settings
-  APP_NAME: "CodeBuddy",
+  APP_NAME: "Cipher",
   APP_VERSION: "2.0.0",
   
 

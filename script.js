@@ -1,14 +1,9 @@
-/**
- * CodeBuddy v2.0 - AI Python Teaching Assistant
- * Main JavaScript file with merged functionality from both versions
- */
-
 // Global Variables
 let chatContainer, questionInput, voiceBtn, askBtn, suggestionsContainer;
 let newChatBtn, clearHistoryBtn, statsBtn, themeToggle;
 
 // Configuration from config.js
-let API_KEY = "YOUR_GEMINI_API_KEY_HERE";
+let API_KEY = "AIzaSyC0FOtRsv8xkw4bUYILW83GLtS2WvM9m3c";
 let APP_CONFIG = {};
 
 // Chat state management
@@ -31,7 +26,7 @@ let currentTheme = 'light';
  * Initialize the application when DOM is loaded
  */
 document.addEventListener('DOMContentLoaded', function() {
-  console.log("🚀 CodeBuddy v2.0 initializing...");
+  console.log("🚀 Cipher v2.0 initializing...");
   
   // Load configuration
   loadConfiguration();
@@ -55,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Show welcome message
   showWelcomeMessage();
   
-  console.log("✅ CodeBuddy v2.0 initialized successfully!");
+  console.log("✅ Cipher v2.0 initialized successfully!");
 });
 
 /**
@@ -69,7 +64,7 @@ function loadConfiguration() {
   } else {
     console.warn("⚠️ Config file not found, using defaults");
     APP_CONFIG = {
-      APP_NAME: "CodeBuddy",
+      APP_NAME: "Cipher",
       APP_VERSION: "2.0.0",
       MAX_HISTORY_ITEMS: 100,
       TYPING_INDICATOR_DELAY: 1000,
@@ -110,7 +105,7 @@ function setupEventListeners() {
   questionInput.addEventListener('input', autoResizeTextarea);
   
   // Button clicks
-  askBtn.addEventListener('click', askCodeBuddy);
+  askBtn.addEventListener('click', askCipher);
   voiceBtn.addEventListener('click', toggleVoiceInput);
   newChatBtn.addEventListener('click', startNewChat);
   clearHistoryBtn.addEventListener('click', clearChatHistory);
@@ -143,7 +138,7 @@ function initializeSpeechRecognition() {
       questionInput.value = transcript;
       stopRecording();
       // Auto-ask after voice input
-      setTimeout(() => askCodeBuddy(), 500);
+      setTimeout(() => askCipher(), 500);
     };
     
     recognition.onerror = function(event) {
@@ -169,7 +164,7 @@ function initializeSpeechRecognition() {
 function handleKeyPress(e) {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
-    askCodeBuddy();
+    askCipher();
   }
 }
 
@@ -218,9 +213,9 @@ function stopRecording() {
 }
 
 /**
- * Main function to ask CodeBuddy
+ * Main function to ask Cipher
  */
-async function askCodeBuddy() {
+async function askCipher() {
   const question = questionInput.value.trim();
   if (!question) return;
   
@@ -254,7 +249,7 @@ async function askCodeBuddy() {
     removeThinkingIndicator(thinkingId);
     
     // Add bot response
-    appendMessage("CodeBuddy", response, "bot-message");
+    appendMessage("Cipher", response, "bot-message");
     
     // Add to conversation history
     addToConversationHistory("user", question);
@@ -264,11 +259,11 @@ async function askCodeBuddy() {
     showContextualSuggestions(response);
     
   } catch (error) {
-    console.error("❌ Error in askCodeBuddy:", error);
+    console.error("❌ Error in askCipher:", error);
     removeThinkingIndicator(thinkingId);
     
     const errorMessage = `⚠️ **Error occurred:**\n\n${error.message}\n\n**Troubleshooting:**\n• Check your internet connection\n• Verify your API key is correct\n• Try refreshing the page`;
-    appendMessage("CodeBuddy", errorMessage, "bot-message");
+    appendMessage("Cipher", errorMessage, "bot-message");
   }
 }
 
@@ -279,10 +274,10 @@ async function callGeminiAPI(question) {
   // Build conversation context (last 6 messages)
   const recentHistory = conversationHistory.slice(-6);
   const contextMessage = recentHistory.map(msg => 
-    `${msg.role === "user" ? "Student" : "CodeBuddy"}: ${msg.content}`
+    `${msg.role === "user" ? "Student" : "Cipher"}: ${msg.content}`
   ).join("\n");
   
-  const systemPrompt = `You are CodeBuddy, a friendly and encouraging AI teaching assistant for the Introduction to Programming (Python) course at Belgium Campus.
+  const systemPrompt = `You are Cipher, a friendly and encouraging AI teaching assistant for the Introduction to Programming (Python) course at Belgium Campus.
 
 PERSONA & TONE:
 - Be warm, supportive, and patient with beginners
@@ -523,8 +518,8 @@ Need me to explain anything further?`;
   
   else {
     return `👋 **Hello there!**
-
-I'm CodeBuddy, your AI Python teaching assistant! I'm here to help you learn Python programming for your course at Belgium Campus.
+    
+I'm Cipher, your AI Python teaching assistant! I'm here to help you learn Python programming for your course at Belgium Campus.
 
 **What I can help you with:**
 🐍 Python programming concepts (variables, loops, functions, data types)
@@ -551,7 +546,7 @@ function showThinkingIndicator() {
   thinkingDiv.className = "message bot-message thinking-indicator";
   thinkingDiv.innerHTML = `
     <div class="message-header">
-      <span class="message-sender">CodeBuddy</span>
+      <span class="message-sender">Cipher</span>
     </div>
     <div class="thinking-content">
       <span>Thinking</span>
@@ -659,7 +654,7 @@ function scrollToBottom() {
 function askQuickQuestion(question) {
   questionInput.value = question;
   autoResizeTextarea();
-  setTimeout(() => askCodeBuddy(), 300);
+  setTimeout(() => askCipher(), 300);
 }
 
 /**
@@ -741,14 +736,14 @@ function clearSuggestions() {
  */
 function showWelcomeMessage() {
   const welcomeMessages = [
-    "👋 Hi there! I'm CodeBuddy, ready to help you master Python! What concept would you like to explore today?",
-    "🐍 Welcome to your Python learning journey! I'm CodeBuddy, and I'm excited to help you code. What would you like to learn?",
-    "💻 Hello! I'm CodeBuddy, your friendly Python tutor. Whether you're stuck on code or learning something new, I'm here to help!",
-    "🚀 Hey there, future Python developer! I'm CodeBuddy, and I can't wait to help you build amazing things with code!"
+    "👋 Hi there! I'm Cipher, ready to help you master Python! What concept would you like to explore today?",
+    "🐍 Welcome to your Python learning journey! I'm Cipher, and I'm excited to help you code. What would you like to learn?",
+    "💻 Hello! I'm Cipher, your friendly Python tutor. Whether you're stuck on code or learning something new, I'm here to help!",
+    "🚀 Hey there, future Python developer! I'm Cipher, and I can't wait to help you build amazing things with code!"
   ];
   
   const randomWelcome = welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
-  appendMessage("CodeBuddy", randomWelcome, "bot-message");
+  appendMessage("Cipher", randomWelcome, "bot-message");
   
   // Show initial suggestions
   showSuggestions([
@@ -821,7 +816,7 @@ function showSessionStats() {
 
 Ready to continue learning? What would you like to explore next?`;
   
-  appendMessage("CodeBuddy", statsMessage, "bot-message");
+  appendMessage("Cipher", statsMessage, "bot-message");
 }
 
 /**
@@ -836,7 +831,7 @@ function toggleTheme() {
   icon.className = currentTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
   
   // Save theme preference
-  localStorage.setItem('codebuddy_theme', currentTheme);
+  localStorage.setItem('cipher_theme', currentTheme);
   
   showNotification(`Switched to ${currentTheme} theme`, 'info');
 }
@@ -845,7 +840,7 @@ function toggleTheme() {
  * Load saved theme
  */
 function loadTheme() {
-  const savedTheme = localStorage.getItem('codebuddy_theme');
+  const savedTheme = localStorage.getItem('cipher_theme');
   if (savedTheme) {
     currentTheme = savedTheme;
     document.documentElement.setAttribute('data-theme', currentTheme);
@@ -885,7 +880,7 @@ function saveChatHistory() {
       sessionStats: sessionStats,
       currentChatId: currentChatId
     };
-    localStorage.setItem('codebuddy_chat_history', JSON.stringify(historyData));
+    localStorage.setItem('cipher_chat_history', JSON.stringify(historyData));
   } catch (error) {
     console.error('Failed to save chat history:', error);
   }
@@ -896,7 +891,7 @@ function saveChatHistory() {
  */
 function loadChatHistory() {
   try {
-    const saved = localStorage.getItem('codebuddy_chat_history');
+    const saved = localStorage.getItem('cipher_chat_history');
     if (saved) {
       const historyData = JSON.parse(saved);
       conversationHistory = historyData.conversationHistory || [];
@@ -908,7 +903,7 @@ function loadChatHistory() {
       const recentMessages = currentChatMessages.slice(-6); // Last 3 Q&A pairs
       
       recentMessages.forEach(msg => {
-        const sender = msg.role === 'user' ? 'You' : 'CodeBuddy';
+        const sender = msg.role === 'user' ? 'You' : 'Cipher';
         const className = msg.role === 'user' ? 'user-message' : 'bot-message';
         appendMessage(sender, msg.content, className);
       });

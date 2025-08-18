@@ -1,4 +1,4 @@
-# CodeBuddy v2.0 - AI Python Teaching Assistant
+# Cipher v2.0 - AI Python Teaching Assistant
 
 **Course:** AIN371 Group Project - AI Tool Development  
 **Team:** Oneilwe Motsatsi, Phila Hanong, Muhle Ntuli, Moses Chigwende  
@@ -8,7 +8,7 @@
 
 ## 🎯 Project Overview
 
-CodeBuddy v2.0 is an advanced AI-powered teaching assistant specifically designed to help Belgium Campus students master Python programming fundamentals. Our enhanced tool provides personalized, encouraging guidance with a modern glassmorphic UI and comprehensive learning features.
+Cipher v2.0 is an advanced AI-powered teaching assistant specifically designed to help Belgium Campus students master Python programming fundamentals. Our enhanced tool provides personalized, encouraging guidance with a modern glassmorphic UI and comprehensive learning features.
 
 ### Why Python Programming Support?
 - **High Demand Skill:** Python is the most popular programming language for beginners
@@ -82,7 +82,7 @@ Frontend (HTML/CSS/JavaScript) → Configuration Layer → Google Gemini API →
 
 ### File Structure
 ```
-CodeBuddy/
+Cipher/
 ├── index.html          # Main application interface with modern design
 ├── style.css           # Enhanced glassmorphic styling with theme support
 ├── script.js           # Core functionality with conversation memory
@@ -99,7 +99,7 @@ CodeBuddy/
 ```javascript
 const CONFIG = {
   GEMINI_API_KEY: "YOUR_API_KEY_HERE",
-  APP_NAME: "CodeBuddy",
+  APP_NAME: "Cipher",
   APP_VERSION: "2.0.0",
   MAX_HISTORY_ITEMS: 100,
   TYPING_INDICATOR_DELAY: 1000,
@@ -110,7 +110,7 @@ const CONFIG = {
 
 #### 2. Advanced Prompt Engineering
 ```javascript
-const systemPrompt = `You are CodeBuddy, a friendly and encouraging AI teaching assistant for the Introduction to Programming (Python) course at Belgium Campus.
+const systemPrompt = `You are Cipher, a friendly and encouraging AI teaching assistant for the Introduction to Programming (Python) course at Belgium Campus.
 
 PERSONA & TONE:
 - Be warm, supportive, and patient with beginners
@@ -134,7 +134,7 @@ async function callGeminiAPI(question) {
   // Build conversation context (last 6 messages)
   const recentHistory = conversationHistory.slice(-6);
   const contextMessage = recentHistory.map(msg => 
-    `${msg.role === "user" ? "Student" : "CodeBuddy"}: ${msg.content}`
+    `${msg.role === "user" ? "Student" : "Cipher"}: ${msg.content}`
   ).join("\n");
 
   const response = await fetch(
@@ -176,7 +176,7 @@ function formatResponse(text) {
 function toggleTheme() {
   currentTheme = currentTheme === 'light' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', currentTheme);
-  localStorage.setItem('codebuddy_theme', currentTheme);
+  localStorage.setItem('cipher_theme', currentTheme);
 }
 ```
 
@@ -278,7 +278,7 @@ function toggleTheme() {
 ```javascript
 const CONFIG = {
   GEMINI_API_KEY: "your-api-key-here",    // Your Gemini API key
-  APP_NAME: "CodeBuddy",                  // Application name
+  APP_NAME: "Cipher",                     // Application name
   APP_VERSION: "2.0.0",                   // Version number
   MAX_HISTORY_ITEMS: 100,                 // Maximum chat history items
   TYPING_INDICATOR_DELAY: 1000,           // Typing animation delay
@@ -438,9 +438,9 @@ const CONFIG = {
 
 ## 🎯 Conclusion
 
-CodeBuddy v2.0 represents a significant advancement in educational AI technology, successfully combining cutting-edge web development with pedagogical best practices. Our enhanced tool provides an engaging, accessible, and effective learning environment for Python programming students.
+Cipher v2.0 represents a significant advancement in educational AI technology, successfully combining cutting-edge web development with pedagogical best practices. Our enhanced tool provides an engaging, accessible, and effective learning environment for Python programming students.
 
-The project demonstrates mastery of modern web technologies, AI integration, and educational design principles. With its glassmorphic interface, comprehensive features, and robust architecture, CodeBuddy v2.0 is ready for real-world deployment and continued enhancement.
+The project demonstrates mastery of modern web technologies, AI integration, and educational design principles. With its glassmorphic interface, comprehensive features, and robust architecture, Cipher v2.0 is ready for real-world deployment and continued enhancement.
 
 This comprehensive solution showcases the potential of AI-assisted learning while maintaining focus on student empowerment and educational excellence at Belgium Campus ITversity.
 
