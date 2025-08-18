@@ -1,66 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>CodeBuddy – AI Python Assistant</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeBuddy v2.0 - AI Python Teaching Assistant</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="background-overlay">
-    <div class="container">
-      <header>
-        <img src="https://img.icons8.com/fluency/96/robot.png" alt="CodeBuddy" class="logo" />
-        <h1>CodeBuddy</h1>
-        <p>Your AI-Powered Python Teaching Assistant</p>
-        <div class="header-actions">
-          <button id="statsBtn" class="stats-btn" title="Session Stats">
-            📊 Stats
-          </button>
-          <button id="clearChat" class="clear-btn" title="Clear Chat">
-            🗑️ Clear
-          </button>
-        </div>
-      </header>
-
-      <div id="chat" class="chat-box"></div>
-
-      <!-- Quick Action Buttons -->
-      <div class="quick-actions">
-        <p class="quick-label">Quick Start:</p>
-        <div class="action-buttons">
-          <button onclick="askQuickQuestion('What is a variable?')" class="quick-btn">
-            📦 Variables
-          </button>
-          <button onclick="askQuickQuestion('Explain Python loops')" class="quick-btn">
-            🔄 Loops  
-          </button>
-          <button onclick="askQuickQuestion('How do I create a function?')" class="quick-btn">
-            ⚡ Functions
-          </button>
-          <button onclick="askQuickQuestion('What are Python data types?')" class="quick-btn">
-            📊 Data Types
-          </button>
-        </div>
-      </div>
-
-      <div class="input-container">
-        <textarea 
-          id="questionInput" 
-          placeholder="Ask a Python question... (Press Enter to send)"
-          rows="1"
-        ></textarea>
-        <button onclick="askCodeBuddy()" class="ask-btn">Ask</button>
-      </div>
-
-      <footer>
-        💻 <strong>AIN371 Group Project</strong> | AI Tool by Oneilwe Motsatsi, Phila Hanong, Muhle Ntuli And Moses Chigwende | Powered by Google Gemini API
-        <br>
-        <small>🎓 Belgium Campus ITversity | CodeBuddy v1.0 | Specialized in Python Programming Support</small>
-      </footer>
-    </div>
+  <!-- Particle Background -->
+  <div class="particles-container">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
   </div>
 
+  <!-- Snake Animation Background -->
+  <div class="snake-background"></div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="logo-section">
+          <div class="logo-container">
+            <img src="https://img.icons8.com/fluency/96/robot.png" alt="CodeBuddy" class="logo">
+            <div class="python-decoration">
+              <span class="python-symbol">🐍</span>
+            </div>
+          </div>
+          <div class="title-section">
+            <h1 class="main-title">CodeBuddy</h1>
+            <p class="subtitle">AI-Powered Python Teaching Assistant</p>
+          </div>
+        </div>
+        
+        <!-- Control Buttons -->
+        <div class="header-controls">
+          <button id="themeToggle" class="control-btn theme-btn" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="statsBtn" class="control-btn stats-btn" title="Session Stats">
+            <i class="fas fa-chart-bar"></i>
+          </button>
+          <button id="newChatBtn" class="control-btn new-chat-btn" title="New Chat">
+            <i class="fas fa-plus"></i>
+          </button>
+          <button id="clearHistoryBtn" class="control-btn clear-btn" title="Clear History">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+      <div id="chatBox" class="chat-box"></div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <p class="quick-label">Quick Start Topics:</p>
+      <div class="action-buttons">
+        <button class="quick-btn" data-question="What is a variable in Python?">
+          <i class="fas fa-box"></i> Variables
+        </button>
+        <button class="quick-btn" data-question="Explain Python loops">
+          <i class="fas fa-sync"></i> Loops
+        </button>
+        <button class="quick-btn" data-question="How do I create a function?">
+          <i class="fas fa-code"></i> Functions
+        </button>
+        <button class="quick-btn" data-question="What are Python data types?">
+          <i class="fas fa-database"></i> Data Types
+        </button>
+        <button class="quick-btn" data-question="Show me a simple calculator program">
+          <i class="fas fa-calculator"></i> Calculator
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Suggestions -->
+    <div id="suggestions" class="suggestions-container"></div>
+
+    <!-- Input Section -->
+    <div class="input-section">
+      <div class="input-container">
+        <div class="input-wrapper">
+          <textarea 
+            id="questionInput" 
+            placeholder="Ask a Python question... (Press Enter to send)"
+            rows="1"
+          ></textarea>
+          <button id="voiceBtn" class="voice-btn" title="Voice Input">
+            <i class="fas fa-microphone"></i>
+          </button>
+        </div>
+        <button id="askBtn" class="ask-btn">
+          <i class="fas fa-paper-plane"></i>
+          <span>Ask</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <p>
+          <strong>AIN371 Group Project</strong> | 
+          Team: Oneilwe Motsatsi, Phila Hanong, Muhle Ntuli, Moses Chigwende
+        </p>
+        <p class="footer-sub">
+          Belgium Campus ITversity | Powered by Google Gemini API | CodeBuddy v2.0
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
